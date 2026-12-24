@@ -5,15 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Переход на Memdex</title>
-<style>body{font:18px system-ui;text-align:center;margin:20vh auto;color:#20304a}a{color:#1854ba}</style>
+<link rel="icon" href="/assets/logo.svg">
+<link rel="stylesheet" href="/assets/style.css">
+<script defer src="/assets/connect.js"></script>
 </head>
 <body>
-<h1>Memdex</h1>
-<p>Если сайт не открылся автоматически, <a id="link" href="https://www.memdex.ru:8443/">перейдите на Memdex</a>.</p>
-<script>
-const target = 'https://www.memdex.ru:8443' + location.pathname + location.search + location.hash;
-document.getElementById('link').href = target;
-location.replace(target);
-</script>
-<noscript><meta http-equiv="refresh" content="0;url=https://www.memdex.ru:8443/"></noscript>
-</body></html>
+<header><img src="/assets/logo.svg" alt="" width="36" height="36">memdex</header>
+<main>
+ <div class="art" aria-hidden="true">
+  <svg viewBox="0 0 300 700" preserveAspectRatio="none"><path d="M25 -50C370 80 70 245 90 115S340 206 103 330S175 590 96 429S-90 565 5 743"/></svg>
+  <div class="cat"><img src="/assets/mandarin-cat-hd.webp" alt=""><b>Zzz</b></div>
+ </div>
+ <div class="art right" aria-hidden="true">
+  <svg viewBox="0 0 300 700" preserveAspectRatio="none"><path d="M25 -50C370 80 70 245 90 115S340 206 103 330S175 590 96 429S-90 565 5 743"/></svg>
+  <div class="fans"><img src="/assets/vozduhany.webp" alt=""></div>
+ </div>
+ <section>
+  <h1>Переход в <mark>Memdex</mark></h1>
+  <p>С VPN сайт может не открыться.<br><strong>Отключите VPN</strong>, чтобы зайти на сайт.</p>
+  <div class="bar">
+   <span role="status" id="status">Нажмите, чтобы перейти</span>
+   <a id="open" href="https://www.memdex.ru:8443/">Открыть <span aria-hidden="true">→</span></a>
+  </div>
+ </section>
+</main>
+</body>
+</html>
