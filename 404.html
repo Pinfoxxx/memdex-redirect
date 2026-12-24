@@ -6,9 +6,70 @@
 <meta name="referrer" content="no-referrer">
 <title>Переход на Memdex</title>
 <link rel="icon" href="/assets/logo.svg">
-<link rel="stylesheet" href="/assets/style.css?v=2">
-<script defer src="/assets/run.js"></script>
-<script defer src="/assets/connect.js?v=2"></script>
+<style>
+@font-face{
+ font-family:Memdex;src:url('/assets/inter-cyrillic-wght-normal.woff2') format('woff2');
+ font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face{
+ font-family:Memdex;src:url('/assets/inter-latin-wght-normal.woff2') format('woff2');
+ font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+*{box-sizing:border-box}
+body{margin:0;color:#191a1c;background:#fbfaf7;font:16px/1.45 Memdex,Arial,sans-serif;letter-spacing:-.025em}
+header{height:84px;display:flex;align-items:center;padding:0 4vw;gap:8px;font-size:30px;font-weight:850;letter-spacing:-.065em;border-bottom:1px solid #dedfda}
+main{min-height:calc(100svh - 84px);display:grid;place-items:center;position:relative;overflow:hidden;padding:32px 16px 10vh;background:radial-gradient(#28253820 .9px,transparent 1px) center/23px 23px}
+section{position:relative;text-align:center;width:min(100%,620px)}
+h1{font-size:clamp(54px,7vw,100px);font-weight:850;line-height:1;letter-spacing:-.075em;margin:0}
+mark{display:table;margin:.06em auto 0;transform:rotate(-4deg);background:#d2fa48;color:#191a1c;padding:0 .16em .08em .11em;clip-path:polygon(0 6%,98% 0,100% 14%,99% 28%,100% 54%,99% 72%,100% 97%,1% 100%,0 87%,1% 56%)}
+p{font-size:clamp(17px,1.7vw,22px);margin:38px auto 28px}
+.bar{margin:auto;max-width:535px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 9px 9px 22px;background:white;border:2px solid #191a1c;border-radius:22px;box-shadow:0 5px #191a1c}
+#status{display:flex;align-items:center;gap:12px;font-weight:550}
+.waiting #status:before{content:"";width:16px;height:16px;border:3px solid #d6c3ff;border-top-color:#191a1c;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+a{background:#d2fa48;color:#191a1c;display:flex;justify-content:center;align-items:center;gap:14px;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:14px}
+a:hover{background:#bbec24}
+a span{font-size:24px;line-height:1}
+.art{position:absolute;inset:0 auto 0 0;width:24%;pointer-events:none}
+.art svg{width:100%;height:100%;fill:none;stroke:#d2baff;stroke-width:44;opacity:.65}
+.right{left:auto;right:0}
+.right svg{transform:scale(-1);stroke:#d2fa48}
+.cat,.fans{position:absolute;top:43%;width:68%;left:18%;transform:translateY(-50%) rotate(-9deg)}
+.fans{transform:translateY(-50%) rotate(9deg);width:79%;left:3%}
+.art img{display:block;width:100%;border:6px solid white;border-radius:18px;box-shadow:0 8px 20px #21143729}
+.cat b{position:absolute;left:-4%;bottom:-6%;background:#d2fa48;border:3px solid;border-radius:10px;padding:0 7px;font-size:clamp(18px,2.4vw,36px);font-weight:900;transform:rotate(-6deg)}
+.fans:before{content:"✦";position:absolute;font-size:40px;top:-36px;left:-24px}
+@media(max-width:930px){
+ .art{width:20%}.cat{left:6%}.fans{left:16%}
+ .bar{max-width:490px}
+}
+@media(max-width:760px){
+ header{height:64px;font-size:25px;padding:0 20px}header img{width:30px;height:30px}
+ main{min-height:calc(100svh - 64px);padding:150px 16px 48px}
+ .art{width:130px;height:230px;top:-22px}
+ .cat,.fans{top:46%;width:80%}.cat{left:24%}.fans{left:-6%}
+ .art img{border-width:4px;border-radius:12px}
+ h1{font-size:clamp(42px,13vw,68px)}
+ .bar{flex-direction:column;padding:17px 9px 9px;gap:15px;max-width:365px}
+ a{width:100%}p{margin:28px auto 22px}
+}
+@media(prefers-reduced-motion:reduce){.waiting #status:before{animation:none}}
+canvas{width:100%;max-width:535px;image-rendering:pixelated;border:3px solid #231936;border-radius:20px;vertical-align:middle;margin-top:24px}
+canvas:not([hidden])+p{margin:18px auto 20px}
+h1{font-size:clamp(42px,5vw,68px)}
+mark{display:inline-block}
+main{padding-block:26px 6vh}
+@media(max-width:930px){section{max-width:61vw}}
+@media(max-width:760px){
+ section{max-width:100%}
+ main{padding-block:110px 30px}
+ h1{font-size:clamp(26px,8.2vw,42px)}
+ canvas{max-width:410px;margin-top:18px;border-radius:15px}
+ .art{width:98px;height:176px}
+ .cat,.fans{top:43%}
+ .bar{max-width:410px}
+}
+</style>
 </head>
 <body>
 <header><img src="/assets/logo.svg" alt="" width="36" height="36">memdex</header>
@@ -31,5 +92,264 @@
   </div>
  </section>
 </main>
+<script>
+// Art and running cycle adapted from Memdex's generator runner.
+(() => {
+ const canvas = document.querySelector('canvas')
+ const ctx = canvas.getContext('2d')
+ if (!ctx) return
+ const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+ const width = 512, floor = 160, ink = '#231936', lime = '#d1ff44'
+ let clock = 0, distance = 0, height = 0, playerX = 105, landing = 0, crashed = false
+ function box(x, y, w, h, color) {
+  ctx.fillStyle = color
+  ctx.fillRect(Math.round(x), Math.round(y), w, h)
+ }
+ const sky = ctx.createLinearGradient(0, 0, 0, floor)
+ sky.addColorStop(0, '#6750da')
+ sky.addColorStop(.46, '#ec94cd')
+ sky.addColorStop(.8, '#ffd39a')
+ const towers = [39,51,46,74,60,35,38,53,70,44,31,37,62,54,30,48,36,73,55,43]
+ function skyline(scroll, size, color, windows) {
+  const offset = Math.floor(scroll / size)
+  for (let i = 0; i <= width / size + 1; i++) {
+   const n = (i + offset) % towers.length
+   const x = i * size - scroll % size, y = floor - towers[n] + (windows ? 17 : -20)
+   box(x,y,size,100,color)
+   if (n % 3 === 0) {
+    box(x+5,y-7,10,7,color)
+    box(x+9,y-19,2,12,color)
+    box(x+8,y-21,4,3,'#ffecb3')
+   }
+   if (!windows) continue
+   for (let row=0; row<5; row++) {
+    for (let col=0; col<4; col++) {
+     if ((n+col*3+row*7)%5 < 2) box(x+5+col*8,y+7+row*9,4,5,row%2 ? '#9a82da' : '#fabb9d')
+    }
+   }
+  }
+ }
+ function scene() {
+  box(0,0,width,256,sky)
+  ctx.fillStyle = '#fff2ae'
+  ctx.beginPath()
+  ctx.arc(354,78,49,0,Math.PI*2)
+  ctx.fill()
+  for (let i=0; i<5; i++) box(300,76+i*10,118,2+i,sky)
+  for (let i=0; i<23; i++) {
+   const x = (i*137+21)%512, y = (i*i*39+12)%87
+   if (!reduced.matches) ctx.globalAlpha = .68 + .32*Math.cos(clock*3+i)
+   box(x,y,2,2,'#fff')
+   if (i%4 === 0) {
+    box(x-3,y,8,2,'#fff')
+    box(x,y-3,2,8,'#fff')
+   }
+  }
+  ctx.globalAlpha = 1
+  // A short pixel trail above the city, clear of the playable lane.
+  const comet = clock % 5.5
+  if (!reduced.matches && comet < 1) {
+   const x = 324 - 232*comet, y = 8 + 79*comet
+   for (let i=8; i>=0; i--) {
+    ctx.globalAlpha = Math.sin(Math.PI*comet)*(1-i/9)
+    box(x+i*7,y-i*2.4,8,3,i>3 ? '#ffb8ec' : '#fff1be')
+   }
+   ctx.globalAlpha = Math.sin(Math.PI*comet)
+   box(x-5,y-1,12,4,'#fff')
+   box(x-1,y-5,4,12,'#fff')
+   ctx.globalAlpha = 1
+  }
+  const scroll = reduced.matches ? 0 : distance
+  skyline(scroll*.08,26,'#a16cbc',false)
+  skyline(scroll*.24,38,'#4c3b86',true)
+  box(0,floor,width,40,ink)
+  box(0,floor+3,width,5,'#c7a6ff')
+  box(0,floor+10,width,5,'#6851a1')
+  for (let x=-(scroll%52); x<width; x+=52) {
+   box(x,floor+3,3,12,ink)
+   box(x+8,floor+22,23,4,'#463873')
+   box(x+35,floor+22,5,4,'#463873')
+  }
+ }
+ const fur = '#ff973b', cream = '#fff6db'
+ // Pixel cat facing right. Legs and tail use the distance travelled as their gait.
+ function cat() {
+  const stride = Math.floor(distance/14)%4
+  const ready = crashed
+  const lift = reduced.matches || height ? 0 : ready ? Math.round(1+Math.sin(clock*4)) : stride%2*2
+  const x = playerX-21, y = floor-38-height-lift
+  box(x+2,floor-3,38,3,'#23193666')
+  ctx.save()
+  // Compress around the paws on landing without changing the hitbox.
+  if (!reduced.matches && landing>0) {
+   const compression = Math.sin(Math.PI*landing/.14)*.14
+   ctx.translate(playerX,floor)
+   ctx.scale(1+compression,1-compression)
+   ctx.translate(-playerX,-floor)
+  }
+  const wave = reduced.matches ? 0 : Math.round(3*Math.sin(clock*(ready ? 5 : 20)))
+  const tail = height ? 6 : 3+wave
+  box(x-13,y+15+tail,18,10,ink)
+  box(x-17,y+7+tail,10,12,ink)
+  box(x-14,y+10+tail,4,10,cream)
+  box(x-10,y+18+tail,13,4,fur)
+  for (const leg of [0,1]) {
+   const spread = height ? 6 : [4,0,-3,0][stride]
+   const paw = x+(leg ? 27+spread : 6-spread)
+   box(paw,y+28,12,10,ink)
+   box(paw+3,y+30,6,5,cream)
+  }
+  box(x,y+12,36,21,ink)
+  box(x+3,y+15,30,15,fur)
+  box(x+12,y+23,19,7,cream)
+  box(x+8,y+15,4,6,'#cf5530')
+  box(x+15,y+15,4,6,'#cf5530')
+  // Scarf, ears, cheeks and whiskers.
+  box(x-4,y+11+wave,21,10,ink)
+  box(x-12,y+11+wave*2,12,10,ink)
+  box(x-9,y+14+wave*2,11,4,lime)
+  box(x-2,y+14+wave,18,4,lime)
+  box(x+16,y+11,8,19,ink)
+  box(x+18,y+12,4,16,lime)
+  for (const ear of [18,37]) {
+   box(x+ear,y-5,10,13,ink)
+   box(x+ear+3,y-2,4,10,'#ffadc1')
+  }
+  box(x+17,y+3,32,23,ink)
+  box(x+20,y+6,26,17,fur)
+  box(x+26,y+16,20,7,cream)
+  const blink = crashed
+  for (const eye of [26,40]) box(x+eye,y+(blink ? 13 : 10),4,blink ? 2 : 6,ink)
+  box(x+34,y+16,4,3,ink)
+  box(x+24,y+17,5,3,'#ff887c')
+  box(x+14,y+19,7,2,ink)
+  box(x+46,y+19,7,2,ink)
+  if (crashed) {
+   box(x+40,y+15,3,7,'#77dcff')
+   box(x+41,y+21,3,3,'#e1fcff')
+  }
+  ctx.restore()
+ }
+ function gate(x, blocked, t) {
+  const color = blocked ? '#ff5482' : lime
+  box(x-6, floor-92, 63, 92, ink)
+  box(x, floor-86, 51, 86, color)
+  box(x+6, floor-80, 39, 80, '#47316d')
+  if (blocked) {
+   for (let i=0; i<5; i++) {
+    box(x+6, floor-78+16*i, 39, 12, '#be325e')
+    box(x+6, floor-78+16*i, 39, 3, '#ff89af')
+   }
+   box(x-14, floor-60, 79, 32, ink)
+   ctx.fillStyle = '#ffb9c9'
+   ctx.font = 'bold 24px monospace'
+   ctx.fillText('VPN?', x-3, floor-36)
+  } else {
+   for(let i=0;i<5;i++){
+    box(x+21+4*i,floor-57+4*i,5,5,lime)
+    box(x+21+4*i,floor-25-4*i,5,5,lime)
+   }
+   box(x+11,floor-41,25,5,lime)
+   for(let i=0;i<6;i++) box(x-12-(i*13)%41, floor-((t*85+i*23)%100),4,4,cream)
+  }
+ }
+ function sparks(t) {
+  for(let i=0;i<10;i++) {
+   const a = i*2.4, r = 9+115*t
+   const x = 408-r*Math.abs(Math.cos(a)), y = floor-40+r*Math.sin(a)-120*t+235*t*t
+   if (y<floor && t<.69) box(x,y,7,7,i%2 ? cream : '#ff7594')
+  }
+ }
+ const start = performance.now()
+ let finish, outcome
+ function frame(now) {
+  clock = (now-start)/1000
+  if (!finish && document.body.dataset.result) {
+   finish = Math.max(.52, clock)
+   outcome = document.body.dataset.result
+  }
+  const t = finish ? Math.max(0,clock-finish) : 0
+  const blocked = outcome === 'error'
+  distance = reduced.matches ? 0 : 210*(clock-t)+80*Math.min(1,t/.8)
+  scene()
+  playerX = 105
+  if (t || (outcome && reduced.matches)) {
+   const phase = reduced.matches ? 1 : Math.min(1,t/.9)
+   gate(520-96*Math.min(1,phase*2),blocked,t)
+   playerX += (blocked ? 274 : 344)*phase
+   const jump = Math.min(1, phase*1.5)
+   height = Math.round(54*4*jump*(1-jump))
+   landing = Math.max(0,t-.60)
+   if (landing>.14) landing = 0
+   if (blocked && phase===1) {
+    crashed = true
+    const bounce = reduced.matches ? 1 : Math.min(1,(t-.9)/.44)
+    playerX -= 83*bounce
+    height = Math.round(34*4*bounce*(1-bounce))
+    landing = bounce===1 ? .07 : 0
+    if (!reduced.matches) sparks(t-.9)
+    for (let i=0;i<3;i++) {
+     const a = i*2.094+clock*5
+     const x = playerX+7+26*Math.cos(a), y = floor-height-56+6*Math.sin(a)
+     box(x-6,y,14,4,cream)
+     box(x-1,y-5,4,14,'#ffe469')
+    }
+   }
+  }
+  ctx.save()
+  if (outcome==='ok' && t>.48) {
+   ctx.beginPath()
+   ctx.rect(0,0,448,192)
+   ctx.clip()
+  }
+  cat()
+  ctx.restore()
+  if (!reduced.matches && (!outcome || t<2.1)) requestAnimationFrame(frame)
+ }
+ canvas.hidden = false
+ frame(start)
+ if (reduced.matches) document.addEventListener('connection', () => frame(performance.now()), {once:true})
+})()
+</script>
+<script>
+const site = 'https://www.memdex.ru:8443';
+const target = site + location.pathname + location.search + location.hash;
+const statusText = document.querySelector('#status');
+const link = document.querySelector('#open');
+link.href = target;
+
+// Check a public asset without CORS or any cached response from a previous visit.
+const started = performance.now();
+function showResult(result) {
+  document.body.dataset.result = result;
+  document.dispatchEvent(new Event('connection'));
+}
+const probe = new Image();
+const timeout = setTimeout(failed, 7000);
+function failed() {
+  clearTimeout(timeout);
+  probe.onload = probe.onerror = null;
+  document.body.classList.remove('waiting');
+  showResult('error');
+  statusText.textContent = 'Нет связи с Memdex';
+  link.firstChild.textContent = 'Попробовать ещё ';
+  link.onclick = event => {
+    event.preventDefault();
+    location.reload();
+  };
+}
+probe.onerror = failed;
+probe.onload = () => {
+  clearTimeout(timeout);
+  statusText.textContent = 'Открываем Memdex…';
+  showResult('ok');
+  const delay = matchMedia('(prefers-reduced-motion: reduce)').matches
+    ? 0 : 1050 + Math.max(0, 520 - (performance.now() - started));
+  setTimeout(() => location.replace(target), delay);
+};
+document.body.classList.add('waiting');
+statusText.textContent = 'Проверяем связь…';
+probe.src = site + '/ui/logo.svg?check=' + Date.now();
+</script>
 </body>
 </html>
