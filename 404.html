@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Переход на Memdex</title>
+<style>body{font:18px system-ui;text-align:center;margin:20vh auto;color:#20304a}a{color:#1854ba}</style>
+</head>
+<body>
+<h1>Memdex</h1>
+<p>Если сайт не открылся автоматически, <a id="link" href="https://www.memdex.ru:8443/">перейдите на Memdex</a>.</p>
+<script>
+const target = 'https://www.memdex.ru:8443' + location.pathname + location.search + location.hash;
+document.getElementById('link').href = target;
+location.replace(target);
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://www.memdex.ru:8443/"></noscript>
+</body></html>
