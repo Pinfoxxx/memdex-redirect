@@ -1,2 +1,1 @@
 # memdex-redirect
-# memdex-redirect
